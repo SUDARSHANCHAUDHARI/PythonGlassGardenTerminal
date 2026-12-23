@@ -826,6 +826,7 @@ def run():
         out.write("\x1b[?1006l\x1b[?1000l\x1b[0m\x1b[?25h\x1b[?1049l"); out.flush(); active[0] = False
     def on_suspend(signum, frame): suspended[0] = True
     if old and hasattr(signal, "SIGTSTP"): signal.signal(signal.SIGTSTP, on_suspend)
+    for sig in (signal.SIGTERM, signal.SIGHUP): signal.signal(sig, lambda n, _: sys.exit(128 + n))
     enter(); paused = False; fps = 0.0; frames = 0; start = last = time.monotonic(); size = (w, h); half = False
     try:
         while True:
